@@ -1,0 +1,4 @@
+dist/
+.edgeone/
+*.zip
+.DS_Store
