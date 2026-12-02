@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useMinesweeper } from "./game/useMinesweeper.js";
 import { getNeighbors } from "./game/board.js";
 import { useSound } from "./audio.js";
+import { useTheme } from "./theme.js";
 import Header from "./components/Header.jsx";
 import GameConsole from "./components/GameConsole.jsx";
 import Footer from "./components/Footer.jsx";
@@ -9,7 +10,13 @@ import Footer from "./components/Footer.jsx";
 export default function App() {
   const { state, newGame, revealCell, flagCell, chordCell } = useMinesweeper();
   const { muted, toggle, sound } = useSound();
+  const { theme, toggleTheme } = useTheme();
   const [flagMode, setFlagMode] = useState(false);
+
+  const handleToggleTheme = useCallback(() => {
+    toggleTheme();
+    sound.tick();
+  }, [toggleTheme, sound]);
 
   const toggleFlagMode = useCallback(() => {
     if (flagMode) sound.unflag();
@@ -107,7 +114,7 @@ export default function App() {
       </div>
 
       <main className="shell">
-        <Header />
+        <Header theme={theme} onToggleTheme={handleToggleTheme} />
 
         <GameConsole
           state={state}

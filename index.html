@@ -6,6 +6,29 @@
 <title>深潜扫雷 · ABYSSAL SWEEP</title>
 <meta name="description" content="深海声呐排雷终端 — 经典扫雷，深渊配色。">
 <meta name="theme-color" content="#04121a">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("abyss-theme");
+      var light =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: light)").matches;
+      var theme =
+        saved === "light" || saved === "dark"
+          ? saved
+          : light
+            ? "light"
+            : "dark";
+      document.documentElement.dataset.theme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", theme === "light" ? "#e6efee" : "#04121a");
+      }
+    } catch (e) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  })();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23061520'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2346f0d5' stroke-width='2'/%3E%3Cpath d='M16 3v5M16 24v5M3 16h5M24 16h5' stroke='%2346f0d5' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

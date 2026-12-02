@@ -1,7 +1,22 @@
-export default function Header() {
+import { MoonIcon, SunIcon } from "./icons.jsx";
+
+export default function Header({ theme, onToggleTheme }) {
+  const nextTheme = theme === "light" ? "暗色" : "亮色";
+
   return (
     <header>
-      <div className="eyebrow">Deep-sea mine detection · 深潜排雷终端</div>
+      <div className="header-top">
+        <div className="eyebrow">Deep-sea mine detection · 深潜排雷终端</div>
+        <button
+          type="button"
+          className="sound theme-toggle header-theme"
+          aria-label={`切换到${nextTheme}模式`}
+          title={`切换到${nextTheme}模式`}
+          onClick={onToggleTheme}
+        >
+          {theme === "light" ? <MoonIcon /> : <SunIcon />}
+        </button>
+      </div>
       <h1>
         ABYSSAL
         <br />
