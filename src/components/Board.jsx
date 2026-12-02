@@ -4,6 +4,7 @@ import { LONG_PRESS_MS } from "../game/constants.js";
 
 export default function Board({
   state,
+  flagMode,
   onReveal,
   onFlag,
   onChord,
@@ -100,6 +101,7 @@ export default function Board({
     const cell = cells[press.index];
     if (!cell) return;
     if (cell.state === "revealed") onChord(press.index);
+    else if (flagMode) onFlag(press.index);
     else onReveal(press.index);
   };
 
@@ -118,7 +120,8 @@ export default function Board({
     else if (e.key === "ArrowRight") nextCol++;
     else if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
-      onReveal(index);
+      if (flagMode) onFlag(index);
+      else onReveal(index);
       return;
     } else if (e.key === "f" || e.key === "F") {
       e.preventDefault();

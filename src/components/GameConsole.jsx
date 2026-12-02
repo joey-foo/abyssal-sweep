@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import Board from "./Board.jsx";
 import Hud from "./Hud.jsx";
+import { FlagIcon } from "./icons.jsx";
 
 export default function GameConsole({
   state,
+  flagMode,
+  onToggleFlagMode,
   onReveal,
   onFlag,
   onChord,
@@ -51,14 +54,28 @@ export default function GameConsole({
 
       <Board
         state={state}
+        flagMode={flagMode}
         onReveal={onReveal}
         onFlag={onFlag}
         onChord={onChord}
         onScrollableChange={setScrollable}
       />
 
-      <div className="status" data-tone={tone} role="status" aria-live="polite">
-        {statusText}
+      <div className="status-row">
+        <div className="status" data-tone={tone} role="status" aria-live="polite">
+          {statusText}
+        </div>
+        <button
+          type="button"
+          className="mode-toggle"
+          data-active={flagMode ? "true" : "false"}
+          aria-pressed={flagMode}
+          aria-label={flagMode ? "关闭标旗模式" : "开启标旗模式，点击格子直接标旗"}
+          onClick={onToggleFlagMode}
+        >
+          <FlagIcon />
+          <span>标旗</span>
+        </button>
       </div>
     </section>
   );

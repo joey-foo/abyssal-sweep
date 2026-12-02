@@ -5,7 +5,7 @@ export default function Hud({ mineLeft, time, onReset }) {
   return (
     <div className="hud">
       <div className="gauge">
-        <label>Depth · 剩余水雷</label>
+        <label><span className="gauge-en">Depth · </span>剩余水雷</label>
         <output aria-live="off">{pad3(mineLeft)}</output>
       </div>
 
@@ -20,7 +20,7 @@ export default function Hud({ mineLeft, time, onReset }) {
       </button>
 
       <div className="gauge right">
-        <label>Time · 探测用时</label>
+        <label><span className="gauge-en">Time · </span>探测用时</label>
         <output aria-live="off">{pad3(time)}</output>
       </div>
     </div>

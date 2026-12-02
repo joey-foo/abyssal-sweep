@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useMinesweeper } from "./game/useMinesweeper.js";
 import { getNeighbors } from "./game/board.js";
 import { useSound } from "./audio.js";
@@ -9,6 +9,14 @@ import Footer from "./components/Footer.jsx";
 export default function App() {
   const { state, newGame, revealCell, flagCell, chordCell } = useMinesweeper();
   const { muted, toggle, sound } = useSound();
+  const [flagMode, setFlagMode] = useState(false);
+
+  const toggleFlagMode = useCallback(() => {
+    if (flagMode) sound.unflag();
+    else sound.flag();
+    if (navigator.vibrate) navigator.vibrate(10);
+    setFlagMode(!flagMode);
+  }, [flagMode, sound]);
 
   // 胜利 / 失败音效
   const statusRef = useRef(state.status);
@@ -25,13 +33,14 @@ export default function App() {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target.closest?.("input, textarea, select")) return;
       if (e.key === "r" || e.key === "R") newGame();
+      else if (e.key === "m" || e.key === "M") toggleFlagMode();
       else if (e.key === "1") newGame("beginner");
       else if (e.key === "2") newGame("intermediate");
       else if (e.key === "3") newGame("expert");
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [newGame]);
+  }, [newGame, toggleFlagMode]);
 
   const handleReveal = useCallback(
     (index) => {
@@ -102,6 +111,8 @@ export default function App() {
 
         <GameConsole
           state={state}
+          flagMode={flagMode}
+          onToggleFlagMode={toggleFlagMode}
           onReveal={handleReveal}
           onFlag={handleFlag}
           onChord={handleChord}
@@ -117,8 +128,10 @@ export default function App() {
         />
 
         <p className="hint">
-          左键揭开 · 右键 / 长按标旗 · 数字上单击或中键快速排雷 &nbsp;·&nbsp;{" "}
-          <kbd>R</kbd> 重开
+          点击揭开 · 右键 / 长按标旗 · 点数字快速排雷 · 触屏可开启「标旗」模式
+          <span className="hint-keys">
+            &nbsp;·&nbsp; <kbd>R</kbd> 重开
+          </span>
         </p>
       </main>
     </>
