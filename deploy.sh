@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
-# 更新线上扫雷游戏：修改 index.html 后执行本脚本
+# 构建并更新线上扫雷游戏（CloudBase 静态托管）
 set -euo pipefail
 cd "$(dirname "$0")"
 
 ENV_ID="underground-pig-d0fehf78b2668aea"
 REGION="ap-shanghai"
 
-mkdir -p dist
-cp index.html dist/index.html
+npm run build
 
 npx --yes -p @cloudbase/cli@latest tcb hosting deploy ./dist \
   -e "$ENV_ID" -r "$REGION" --entry index.html
