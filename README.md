@@ -4,9 +4,11 @@
 
 ## 在线地址
 
-https://underground-pig-d0fehf78b2668aea-1548539617.tcloudbaseapp.com/
+- CloudBase（国内直连，主用）：https://underground-pig-d0fehf78b2668aea-1548539617.tcloudbaseapp.com/
+- GitHub Pages（长期备份）：https://joey-foo.github.io/abyssal-sweep/
+- 源码仓库：https://github.com/joey-foo/abyssal-sweep
 
-托管：腾讯云 CloudBase 静态网站托管（上海地域，默认二级域名，国内直连、无需备案）。
+托管：腾讯云 CloudBase 静态网站托管（上海地域，默认二级域名，无需备案）+ GitHub Pages。
 
 ## 本地预览
 
