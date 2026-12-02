@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.edgeone/
+*.zip
+.DS_Store
+.playwright-mcp/
+react-*.png
